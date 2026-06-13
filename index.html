@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runjuan (Jake) Zhu — Data Science &amp; Machine Learning</title>
+  <meta name="description" content="Runjuan (Jake) Zhu — M.S. Systems Engineering @ Johns Hopkins. Machine learning for quantitative finance and scientific computing." />
+
+  <meta name="theme-color" content="#0C0C0D" />
+
+  <!-- Google Fonts: Space Grotesk (headings) · Inter (body) · JetBrains Mono (labels/metrics);
+       falls back to system stacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Scroll progress bar (filled by js/main.js) -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVIGATION (sticky)
+       ============================================================ -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#hero" class="nav-brand">Jake&nbsp;Zhu</a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#research" class="nav-link">Research</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker">Data Science &middot; Machine Learning &middot; Quantitative Finance</p>
+        <h1 class="hero-name">Runjuan (Jake) Zhu</h1>
+        <p class="hero-tagline">
+          M.S. Systems Engineering @ Johns Hopkins&ensp;|&ensp;Data Science
+        </p>
+
+        <!-- Contact row: edit the href URLs below -->
+        <ul class="hero-contacts">
+          <li>
+            <a href="mailto:jakezzz98@gmail.com" class="contact-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+              <span>jakezzz98@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <!-- TODO: replace with your GitHub URL -->
+            <a href="https://github.com/JakeZZZ98" target="_blank" rel="noopener" class="contact-link">
+              <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <!-- TODO: replace with your LinkedIn URL -->
+            <a href="https://www.linkedin.com/in/runjuan-zhu-483147200/" target="_blank" rel="noopener" class="contact-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="assets/resume.pdf" class="btn btn-primary" download>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Download Resume
+          </a>
+          <a href="#research" class="btn btn-ghost">Featured Research ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+         ============================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title fade-in">About</h2>
+        <div class="about-body fade-in">
+          <p>
+            I'm a graduate student in <strong>Systems Engineering at Johns Hopkins University</strong>
+            (expected Dec&nbsp;2026), where my coursework and research center on deep learning,
+            optimization algorithms, and Physics-Informed Neural Networks (PINNs).
+          </p>
+          <p>
+            Before Hopkins, I earned a <strong>B.S. in Analytics from Northeastern University</strong>
+            with a 3.82/4.0 GPA. I'm currently a <strong>Data Science &amp; Machine Learning intern at
+            Innovation AI Corporation</strong>, building data infrastructure and ML-driven systematic
+            investment strategies.
+          </p>
+          <p>
+            My interests sit at the intersection of <strong>scientific machine learning</strong>,
+            <strong>quantitative finance</strong>, and <strong>autonomous systems</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE SECTION
+         ============================================================ -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <h2 class="section-title fade-in">Experience</h2>
+
+        <div class="timeline">
+
+          <!-- Innovation AI Corporation -->
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Innovation AI Corporation</h3>
+                <span class="timeline-date">Jun 2026 – Aug 2026</span>
+              </div>
+              <p class="timeline-role">Data Science &amp; Machine Learning Intern</p>
+              <ul class="timeline-bullets">
+                <li>Developed <strong>“stockdata”</strong>, a Python package for extracting, validating, and processing financial, fundamental, and macroeconomic data feeding ML-based systematic investment strategies, with CLI tooling and automated data-quality checks.</li>
+                <li>Built data-quality monitoring that flags pricing anomalies and integrity issues in time-series data, ensuring reliable inputs for downstream quantitative models.</li>
+                <li>Researched ML-driven systematic strategies including long-short market-neutral, trend-following, and sector-rotation approaches.</li>
+                <li>Implemented portfolio construction and optimization frameworks: Mean-Variance, Risk Parity, Black-Litterman.</li>
+                <li>Back-tested ML strategies and performed paper-trading / real-time simulation to evaluate out-of-sample performance.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Amazon (China) -->
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Amazon (China) Co., Ltd</h3>
+                <span class="timeline-date">Jun 2023 – Aug 2023</span>
+              </div>
+              <p class="timeline-role">Analyst Intern (Remote)</p>
+              <ul class="timeline-bullets">
+                <li>Used Python for integration, categorization, and analysis of Amazon product data, delivering business insights.</li>
+                <li>Designed scalable criteria models for e-commerce product selection using review, rating, and pricing data.</li>
+                <li>Conducted competitive analysis identifying high-demand SKUs, driving marketing and sales strategy.</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURED RESEARCH SECTION (centerpiece)
+         ============================================================ -->
+    <section class="section research" id="research">
+      <div class="container">
+        <p class="research-label fade-in">Featured Research</p>
+        <h2 class="research-title fade-in">
+          Physics-Informed Neural Networks for Coupled Heat and Moisture Transport
+          in Multilayer Alpine Sportswear Textiles
+        </h2>
+        <p class="research-context fade-in">
+          Final project &middot; EN.560.652 Scientific Machine Learning for Dynamics &amp; Control &middot; Johns Hopkins University
+        </p>
+
+        <p class="research-summary fade-in">
+          Developed Physics-Informed Neural Networks (PINNs) to model coupled heat and moisture
+          transport in multilayer technical textiles, replacing expensive numerical solvers with
+          fast neural surrogates. Physical laws — the governing PDEs, boundary conditions, and
+          interface continuity — are embedded directly in the loss function, so the network learns
+          solutions that are accurate <em>and</em> physically consistent.
+        </p>
+
+        <!-- Metric cards -->
+        <div class="metric-grid fade-in">
+          <div class="metric-card">
+            <span class="metric-value">7.2×10⁻⁴</span>
+            <span class="metric-label">L2 error, single-layer heat transfer</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">1.5×10⁻³</span>
+            <span class="metric-label">L2 error, dual-layer heat transfer</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">44×</span>
+            <span class="metric-label">Inference speedup vs. numerical solver</span>
+          </div>
+        </div>
+
+        <!-- Tech tags -->
+        <ul class="tag-list research-tags fade-in">
+          <li class="tag tag-dark">PyTorch</li>
+          <li class="tag tag-dark">PINNs</li>
+          <li class="tag tag-dark">PDEs</li>
+          <li class="tag tag-dark">Scientific ML</li>
+          <li class="tag tag-dark">LaTeX/IEEE</li>
+        </ul>
+
+        <!-- Paper figures: replace assets/figures/fig1.png and fig2.png -->
+        <div class="figure-grid fade-in">
+          <figure class="research-figure">
+            <img src="assets/figures/fig1.png" alt="Paper figure 1 — predicted temperature field" loading="lazy" />
+            <figcaption>Fig. 1 — Predicted temperature field across textile layers</figcaption>
+          </figure>
+          <figure class="research-figure">
+            <img src="assets/figures/fig2.png" alt="Paper figure 2 — PINN vs. numerical solver comparison" loading="lazy" />
+            <figcaption>Fig. 2 — Condensation in the coupled FDM ground truth</figcaption>
+          </figure>
+        </div>
+
+        <div class="research-actions fade-in">
+          <a href="assets/pinn-paper.pdf" class="btn btn-light" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            Read Full Paper (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS SECTION
+         ============================================================ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title fade-in">Projects</h2>
+
+        <div class="project-grid">
+
+          <article class="project-card fade-in">
+            <h3>CNN Image Classification</h3>
+            <p>Convolutional neural network achieving &gt;90% accuracy classifying animals, vehicles, and buildings.</p>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">TensorFlow</li>
+              <li class="tag">Keras</li>
+            </ul>
+          </article>
+
+          <article class="project-card fade-in">
+            <h3>NLP Sentiment Analysis</h3>
+            <p>Text classification with TF-IDF features and LSTM networks, &gt;85% accuracy on user review sentiment.</p>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">LSTM</li>
+              <li class="tag">NLP</li>
+            </ul>
+          </article>
+
+          <article class="project-card fade-in">
+            <h3>SQL Data Operations &amp; Analysis</h3>
+            <p>Complex queries, views, and unified data-analysis solutions.</p>
+            <ul class="tag-list">
+              <li class="tag">SQL</li>
+              <li class="tag">SQL Server</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS SECTION
+         ============================================================ -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <h2 class="section-title fade-in">Skills</h2>
+
+        <div class="skills-grid">
+
+          <div class="skill-group fade-in">
+            <h3>Programming</h3>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">R</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Java</li>
+              <li class="tag">HTML</li>
+            </ul>
+          </div>
+
+          <div class="skill-group fade-in">
+            <h3>ML Frameworks</h3>
+            <ul class="tag-list">
+              <li class="tag">TensorFlow</li>
+              <li class="tag">Keras</li>
+              <li class="tag">PyTorch</li>
+              <li class="tag">Scikit-learn</li>
+            </ul>
+          </div>
+
+          <div class="skill-group fade-in">
+            <h3>Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">Git</li>
+              <li class="tag">SQL Server Management Studio</li>
+              <li class="tag">LaTeX</li>
+              <li class="tag">Jupyter</li>
+            </ul>
+          </div>
+
+          <div class="skill-group fade-in">
+            <h3>Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">Chinese (native)</li>
+              <li class="tag">English (proficient)</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EDUCATION SECTION
+         ============================================================ -->
+    <section class="section" id="education">
+      <div class="container">
+        <h2 class="section-title fade-in">Education</h2>
+
+        <div class="timeline">
+
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Johns Hopkins University</h3>
+                <span class="timeline-date">Aug 2025 – Dec 2026 (expected)</span>
+              </div>
+              <p class="timeline-role">M.S. Systems Engineering</p>
+              <p class="timeline-note">Focus: Deep Learning, Optimization, Physics-Informed Neural Networks </p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Northeastern University</h3>
+                <span class="timeline-date">Sep 2023 – May 2025</span>
+              </div>
+              <p class="timeline-role">Analytics</p>
+            </div>
+          </article>
+
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>The Pennsylvania State University</h3>
+                <span class="timeline-date">Jun 2018 – Dec 2023</span>
+              </div>
+              <p class="timeline-role">Material Science Engineering</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-contacts">
+        <li>
+          <a href="mailto:jakezzz98@gmail.com" class="contact-link" aria-label="Email">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- TODO: replace with your GitHub URL -->
+          <a href="https://github.com/JakeZZZ98" target="_blank" rel="noopener" class="contact-link" aria-label="GitHub">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- TODO: replace with your LinkedIn URL -->
+          <a href="https://www.linkedin.com/in/runjuan-zhu-483147200/" target="_blank" rel="noopener" class="contact-link" aria-label="LinkedIn">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+          </a>
+        </li>
+      </ul>
+      <p class="footer-copy">© 2026 Runjuan Zhu</p>
+    </div>
+  </footer>
+
+</body>
+</html>

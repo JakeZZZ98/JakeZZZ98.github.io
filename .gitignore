@@ -1,0 +1,9 @@
+# Local preview config (dev-only, not needed for deployment)
+.claude/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
