@@ -1102,3 +1102,13 @@ a {
   .arch-step::after { display: none; }
   .metric-grid-4 { grid-template-columns: 1fr; }
 }
+
+.timeline-head h3 .inline-link { border-bottom-width: 1px; }
+.card-more {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+.card-more:hover { text-decoration: underline; }

@@ -131,6 +131,60 @@
 
         <div class="timeline">
 
+          <!-- TimeTower -->
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3><a href="https://timetowerreading.com/birth-chart" target="_blank" rel="noopener" class="inline-link">TimeTower</a></h3>
+                <span class="timeline-date">Jul 2026 – Present</span>
+              </div>
+              <p class="timeline-role">Full-Stack Engineer</p>
+              <p class="timeline-note">
+                A BaZi reading and five-element lifestyle platform, built as a two-person team on
+                Astro + React running on Cloudflare Workers. 180+ commits.
+              </p>
+              <ul class="timeline-bullets">
+                <li><strong>Birth chart product:</strong> built the flagship page end to end on the Letter&nbsp;8 engine, split so the chart renders instantly while the long-form article generates asynchronously, with a WebGL book interface and GSAP / CSS&nbsp;3D motion matched to Figma.</li>
+                <li><strong>Cost &amp; abuse protection:</strong> two-layer rate limiting (per-IP + global daily cap) on the reading API, and a Cloudflare KV cache so a repeat chart never pays for a second LLM generation.</li>
+                <li><strong>Payments migration:</strong> moved checkout from Stripe to Shopify hosted checkout, including an HMAC-verified <code>orders/paid</code> webhook that reuses the existing fulfillment pipeline.</li>
+                <li><strong>Storefront:</strong> launched a jewelry shop on its own subdomain via host-routing middleware, with Storefront API catalog and cart, element-based recommendations, and a DIY bracelet configurator with live pricing.</li>
+                <li><strong>Accounts:</strong> user center, order history from webhook-recorded amounts, and account deletion that anonymizes users while preserving order records.</li>
+              </ul>
+              <ul class="tag-list card-tags">
+                <li class="tag">Astro</li>
+                <li class="tag">React</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Cloudflare Workers / D1 / KV</li>
+                <li class="tag">Shopify API</li>
+                <li class="tag">WebGL</li>
+                <li class="tag">Vitest</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Letter 8 Engine -->
+          <article class="timeline-item fade-in">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-head">
+                <h3>Letter&nbsp;8 Engine</h3>
+                <span class="timeline-date">May 2026 – Present</span>
+              </div>
+              <p class="timeline-role">Creator &amp; Engineer</p>
+              <p class="timeline-note">
+                Designed and built the deterministic BaZi engine and LLM writing layer behind
+                TimeTower's readings, working with a professional practitioner as domain expert.
+              </p>
+              <ul class="timeline-bullets">
+                <li>Four-layer Python architecture where chart logic is fully deterministic and Claude only writes prose, so the same chart always yields the same reading.</li>
+                <li>Calibrated rules against expert gold-standard cases (<strong>12/12</strong> favorable-element match), guarded by <strong>254</strong> automated tests.</li>
+                <li>Shipped as a FastAPI service on Render with API-key auth, content-addressed caching, and ~$0.06 per article.</li>
+              </ul>
+              <a href="#letter8" class="card-more">Full project breakdown ↓</a>
+            </div>
+          </article>
+
           <!-- Innovation AI Corporation -->
           <article class="timeline-item fade-in">
             <div class="timeline-marker" aria-hidden="true"></div>
