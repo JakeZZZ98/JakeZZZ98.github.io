@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Runjuan (Jake) Zhu — Data Science &amp; Machine Learning</title>
-  <meta name="description" content="Runjuan (Jake) Zhu — M.S. Systems Engineering @ Johns Hopkins. Machine learning for quantitative finance and scientific computing." />
+  <meta name="description" content="Runjuan (Jake) Zhu — M.S. Systems Engineering @ Johns Hopkins. Machine learning for quantitative finance, scientific computing, and LLM products." />
 
   <meta name="theme-color" content="#0C0C0D" />
 
@@ -37,6 +37,7 @@
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#research" class="nav-link">Research</a></li>
+        <li><a href="#letter8" class="nav-link">Letter&nbsp;8</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
@@ -104,9 +105,14 @@
             optimization algorithms, and Physics-Informed Neural Networks (PINNs).
           </p>
           <p>
-            I'm currently a <strong>Data Science &amp; Machine Learning intern at
-            Innovation AI Corporation</strong>, building data infrastructure and ML-driven systematic
-            investment strategies.
+            This summer I was a <strong>Data Science &amp; Machine Learning intern at
+            Innovation AI Corporation</strong>, where I built an end-to-end stock data and
+            modeling pipeline, from raw prices and news to backtests and a recommendation bot.
+          </p>
+          <p>
+            On the side I build <strong>Letter&nbsp;8</strong>, a deterministic BaZi reading engine
+            with an LLM writing layer that powers the readings on
+            <a href="https://timetowerreading.com" target="_blank" rel="noopener" class="inline-link">TimeTower</a>.
           </p>
           <p>
             My interests sit at the intersection of <strong>scientific machine learning</strong>,
@@ -134,12 +140,41 @@
                 <span class="timeline-date">Jun 2026 – Aug 2026</span>
               </div>
               <p class="timeline-role">Data Science &amp; Machine Learning Intern</p>
+              <p class="timeline-note">
+                Built <strong>stockdata</strong>, an end-to-end Python pipeline for ML-driven
+                investment research on 10 large-cap tech stocks + BTC (2015 – 2026), shipped
+                week by week under a mentor's review.
+              </p>
+
+              <ol class="pipeline" aria-label="stockdata pipeline stages">
+                <li>Extract</li><li>Validate</li><li>Clean</li><li>Features</li><li>News&nbsp;+&nbsp;Sentiment</li>
+                <li>ML&nbsp;Dataset</li><li>Train</li><li>Backtest</li><li>Evaluate</li><li>Recommend</li>
+              </ol>
+
               <ul class="timeline-bullets">
-                <li>Developed <strong>“stockdata”</strong>, a Python package for extracting, validating, and processing financial, fundamental, and macroeconomic data feeding ML-based systematic investment strategies, with CLI tooling and automated data-quality checks.</li>
-                <li>Built data-quality monitoring that flags pricing anomalies and integrity issues in time-series data, ensuring reliable inputs for downstream quantitative models.</li>
-                <li>Researched ML-driven systematic strategies including long-short market-neutral, trend-following, and sector-rotation approaches.</li>
-                <li>Implemented portfolio construction and optimization frameworks: Mean-Variance, Risk Parity, Black-Litterman.</li>
-                <li>Back-tested ML strategies and performed paper-trading / real-time simulation to evaluate out-of-sample performance.</li>
+                <li><strong>Data layer:</strong> OHLCV + fundamentals from yfinance and 57k+ news headlines from Finnhub / Finviz, with automated quality checks (OHLC consistency, duplicates, &gt;50% jumps), retry logic, and append-and-dedup storage in CSV / Parquet.</li>
+                <li><strong>Found a silent data-loss bug:</strong> Finnhub quietly caps each call at ~250 articles, so a “successful” 60-day NVDA pull covered only 2 days. Fixed with recursive date-window bisection: <strong>249 → 10,471 articles</strong>.</li>
+                <li><strong>Leakage-safe modeling:</strong> ~55 technical features (SMA/EMA, RSI, MACD, Bollinger, lags), shared trading-calendar reindexing, news mapped to the next tradable session, chronological 70/15/15 splits, train-only scaling, and <code>TimeSeriesSplit</code> CV.</li>
+                <li><strong>Models:</strong> tuned Linear, Ridge, Random Forest, LightGBM and an MLP against a predict-zero baseline, and reported honestly that none beat it on RMSE at the 5-day horizon; Ridge kept a weakly positive rank IC (+0.024).</li>
+                <li><strong>Backtest &amp; validation:</strong> a model + sentiment rule vs. prediction-only, buy-and-hold and 200-seed random comparators with no look-ahead. Walk-forward validation later showed the sentiment lift was within fold-to-fold noise, which I documented rather than oversold.</li>
+                <li><strong>Product:</strong> a Buy / Sell / Hold recommendation engine whose every call names the numbers and rule behind it, exposed through a 15-command CLI and a Streamlit UI, covered by 47 offline tests.</li>
+              </ul>
+
+              <div class="mini-metrics">
+                <div><span class="mini-value">+8.9%</span><span class="mini-label">model + sentiment rule<br />(Sharpe 1.29, 75 days)</span></div>
+                <div><span class="mini-value">+2.4%</span><span class="mini-label">equal-weight buy &amp; hold<br />(Sharpe 0.42)</span></div>
+                <div><span class="mini-value">57k+</span><span class="mini-label">news headlines<br />scored &amp; aligned</span></div>
+                <div><span class="mini-value">47</span><span class="mini-label">offline tests,<br />no network</span></div>
+              </div>
+
+              <ul class="tag-list card-tags">
+                <li class="tag">pandas</li>
+                <li class="tag">scikit-learn</li>
+                <li class="tag">LightGBM</li>
+                <li class="tag">VADER</li>
+                <li class="tag">Finnhub API</li>
+                <li class="tag">Streamlit</li>
+                <li class="tag">pytest</li>
               </ul>
             </div>
           </article>
@@ -234,6 +269,112 @@
     </section>
 
     <!-- ============================================================
+         LETTER 8 SECTION (featured project)
+         ============================================================ -->
+    <section class="section research l8" id="letter8">
+      <div class="container">
+        <p class="research-label fade-in">Featured Project</p>
+        <h2 class="research-title fade-in">
+          Letter&nbsp;8 Engine: A Deterministic BaZi Reading Engine with an LLM Writing Layer
+        </h2>
+        <p class="research-context fade-in">
+          Independent project &middot; May 2026 – present &middot; Powers the readings on TimeTower
+        </p>
+
+        <p class="research-summary fade-in">
+          Letter&nbsp;8 turns a birth date, time, place and gender into a personalized
+          BaZi (Four Pillars of Destiny) reading. Its core rule: <em>the LLM is only a translator.</em>
+          Every interpretive decision is made by deterministic, tested Python code, and Claude only
+          turns the resulting structured data into prose. That is what guarantees the same chart
+          always produces the same reading.
+        </p>
+
+        <!-- Architecture -->
+        <ol class="arch fade-in" aria-label="Letter 8 engine architecture">
+          <li class="arch-step">
+            <span class="arch-num">L1</span>
+            <h3>Chart Casting</h3>
+            <p>Birth data → Four Pillars + 10-year cycles, with true-solar-time correction by longitude.</p>
+          </li>
+          <li class="arch-step">
+            <span class="arch-num">L2</span>
+            <h3>Scoring Engine</h3>
+            <p>Five-element scoring, day-master strength, and a rules-based chain that selects favorable and unfavorable elements.</p>
+          </li>
+          <li class="arch-step">
+            <span class="arch-num">L3</span>
+            <h3>Interaction Mapping</h3>
+            <p>Clash / combine / harm detection mapped to life areas and activated year by year.</p>
+          </li>
+          <li class="arch-step arch-llm">
+            <span class="arch-num">L4</span>
+            <h3>LLM Writing Layer</h3>
+            <p>Structured JSON → Claude → a ~950-word article, checked by an automated quality gate.</p>
+          </li>
+        </ol>
+        <p class="arch-caption fade-in">L1 – L3 are fully deterministic &middot; only L4 calls a model &middot; served via FastAPI</p>
+
+        <div class="metric-grid metric-grid-4 fade-in">
+          <div class="metric-card">
+            <span class="metric-value">12/12</span>
+            <span class="metric-label">Favorable-element picks matching an expert practitioner's gold-standard cases</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">254</span>
+            <span class="metric-label">Automated tests across engine, API and QC</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">~$0.06</span>
+            <span class="metric-label">LLM cost per full-length article</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Reproducible: same chart → same article</span>
+          </div>
+        </div>
+
+        <div class="l8-grid">
+          <div class="l8-block fade-in">
+            <h3>Engineering highlights</h3>
+            <ul class="l8-list">
+              <li><strong>Calibration, not guesswork.</strong> All weights and thresholds live in one config panel, separate from logic. Every rule change is re-scored against expert-verified charts so fixing one case can't silently break ten.</li>
+              <li><strong>Reproducible generation.</strong> A content-addressed cache keyed on SHA-256(model, temperature, full prompt) returns the same article for the same chart, and invalidates itself automatically when engine rules or voice rules change.</li>
+              <li><strong>Voice from real samples.</strong> The writing layer is few-shot prompted on five expert-edited articles and returns structured sections, so the frontend renders JSON instead of parsing Markdown.</li>
+              <li><strong>Quality gate.</strong> A QC pass rejects generic filler and requires a minimum share of concrete, scenario-level sentences, with one automatic rewrite on failure.</li>
+            </ul>
+          </div>
+          <div class="l8-block fade-in">
+            <h3>Production &amp; cost decisions</h3>
+            <ul class="l8-list">
+              <li><strong>API.</strong> FastAPI service on Render with endpoints for charts, daily compatibility and long-form articles, API-key auth and a locked-down CORS policy.</li>
+              <li><strong>Integration.</strong> Wired into TimeTower (Astro on Cloudflare Workers), which adds per-IP rate limiting and an edge cache for finished articles.</li>
+              <li><strong>Measured before optimizing.</strong> Prompt caching would cut cost by 34% on a hit, but the 8.2k-token shared prefix only breaks even above ~2 requests per hour, so I built it behind a single switch and left it off for current traffic.</li>
+              <li><strong>Caught a breaking dependency.</strong> Traced production 502s to an SDK major release that removed a parameter, which only surfaced on a clean cloud rebuild, and pinned the dependency range.</li>
+            </ul>
+          </div>
+        </div>
+
+        <ul class="tag-list research-tags fade-in">
+          <li class="tag tag-dark">Python</li>
+          <li class="tag tag-dark">FastAPI</li>
+          <li class="tag tag-dark">Pydantic</li>
+          <li class="tag tag-dark">Claude API</li>
+          <li class="tag tag-dark">Prompt Engineering</li>
+          <li class="tag tag-dark">pytest</li>
+          <li class="tag tag-dark">Render</li>
+          <li class="tag tag-dark">Cloudflare Workers</li>
+        </ul>
+
+        <div class="research-actions fade-in">
+          <a href="https://timetowerreading.com" class="btn btn-light" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            See It Live on TimeTower
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          PROJECTS SECTION
          ============================================================ -->
     <section class="section" id="projects">
@@ -302,6 +443,8 @@
               <li class="tag">Keras</li>
               <li class="tag">PyTorch</li>
               <li class="tag">Scikit-learn</li>
+              <li class="tag">LightGBM</li>
+              <li class="tag">pandas</li>
             </ul>
           </div>
 
@@ -312,6 +455,9 @@
               <li class="tag">SQL Server Management Studio</li>
               <li class="tag">LaTeX</li>
               <li class="tag">Jupyter</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">Streamlit</li>
+              <li class="tag">Claude API</li>
             </ul>
           </div>
 

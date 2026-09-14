@@ -925,3 +925,180 @@ a {
     gap: 0.75rem;
   }
 }
+
+/* ============================================================
+   Additions: Innovation AI pipeline card + Letter 8 feature band
+   ============================================================ */
+.inline-link {
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.2s ease;
+}
+.inline-link:hover { color: var(--accent); }
+
+.timeline-note strong,
+.timeline-bullets code {
+  color: var(--text);
+}
+.timeline-bullets code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Pipeline stage strip */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: var(--space-2);
+  list-style: none;
+  counter-reset: stage;
+}
+.pipeline li {
+  counter-increment: stage;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-dim);
+  background: var(--bg);
+}
+.pipeline li::before {
+  content: counter(stage, decimal-leading-zero) " ";
+  color: var(--accent);
+}
+
+/* Compact metrics inside a timeline card */
+.mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+.mini-metrics > div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.mini-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.mini-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+.card-tags { margin-top: var(--space-2); }
+
+/* Letter 8 band: reuse .research styling, mirror the glow */
+.l8 {
+  background:
+    radial-gradient(800px 400px at 88% 0%, var(--accent-tint), transparent 60%),
+    var(--bg-elev);
+}
+.section.research + .section.research { border-top: 1px solid var(--border); }
+
+/* Architecture flow */
+.arch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  list-style: none;
+}
+.arch-step {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+.arch-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -0.85rem;
+  top: 50%;
+  transform: translate(50%, -50%);
+  font-family: var(--font-mono);
+  color: var(--accent);
+  z-index: 1;
+}
+.arch-llm { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.arch-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+.arch-step h3 {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.arch-step p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+.arch-caption {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.metric-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.l8-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.l8-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+}
+.l8-block h3 {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+.l8-block h3::before { content: "// "; color: var(--accent); }
+.l8-list {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--text-dim);
+}
+.l8-list strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .arch { grid-template-columns: repeat(2, 1fr); }
+  .arch-step:nth-child(2)::after { display: none; }
+  .metric-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .mini-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .l8-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .arch { grid-template-columns: 1fr; }
+  .arch-step::after { display: none; }
+  .metric-grid-4 { grid-template-columns: 1fr; }
+}
